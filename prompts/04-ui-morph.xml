@@ -1,0 +1,40 @@
+<!-- L3 · UI morph: um elemento que nunca corta. Original do @twoclipping (907k views, 21k bookmarks),
+     com os acréscimos do @verbove (MakerMap) e do estúdio. Funciona muito bem pra mostrar fluxo de produto. -->
+<inputs>
+Me pergunte: o produto + URL, 8 a 12 estados de UI que contam a história dele, os dados reais de cada estado,
+cores e fontes da marca + um acento, a trilha (sintetizar ~120 BPM ou faixa minha), formatos.
+</inputs>
+
+<direction>
+UI motion nível Dribbble. Uma forma, nunca corta: todo estado é o mesmo elemento mudando tamanho, raio e cor
+enquanto o conteúdo troca com um blur curto. Um cursor dirige cada mudança com cliques, digitação e arrastos reais.
+Fundo neutro quente, componentes da marca, uma fonte de UI. Molas em tudo, no máximo um overshoot pequeno.
+A câmera dá zoom pra cada estado preencher o quadro. O último quadro é o primeiro: o vídeo faz loop.
+Proibido: easing elástico, explosão de partículas, glow, gradiente em UI, ícones com traço desigual, tempo morto,
+qualquer coisa com cara de template. Nunca passe de preto direto pro acento: mova um elemento de acento entre estados.
+</direction>
+
+<structure>
+[BPM] BPM, [N] compassos, algo acontece em toda batida.
+[estado 1] → [estado 2] → … → [volta ao estado 1]
+(ex.: botão → loader → check → card → gráfico que se desenha com tooltip no hover → ⌘K → digita → enter → toast → botão)
+</structure>
+
+<build>
+1. Estúdio em ~/motion-studio: film() do engine/runtime.js, cenas em função do tempo. Sem transição CSS, sem timer, sem estado entre quadros.
+2. Molas em forma fechada. Valor que muda de alvo várias vezes = track() (uma mola por mudança).
+3. Indicador de aba e botão de toggle: bordas em molas diferentes (indicator()), pra esticar.
+4. Arrasto é manipulação direta: enquanto o cursor segura, o valor vem da posição dele; ao soltar, volta com mola de onde estava.
+5. Texto dentro do container que se transforma: entra depois do morph começar, sai antes do próximo (swapAlpha()).
+6. Grade de batidas de timing.js (ou beats.json da faixa). Começa num tempo forte. Som de UI no pico medido.
+7. Render com motion blur (4 subquadros). Antes do render completo: --stills beats, corrigir o que estiver fora da grade, apertado ou ilegível.
+</build>
+
+<gotchas>
+Texto que troca dentro de container que se transforma precisa de entrada e saída próprias, senão sobrepõe.
+O último quadro tem que ser idêntico ao primeiro, inclusive posição e velocidade do cursor, senão o loop engasga.
+</gotchas>
+
+<start>
+Pergunte os inputs, depois me mostre a lista de estados na grade de batidas antes de escrever código.
+</start>

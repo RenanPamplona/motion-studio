@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# os filmes ficam na máquina de quem faz: renders, som gerado, prints de referência (podem ter dado real) e takes de voz
+films/
+auth.json
+
+# mídia gerada nunca entra
+*.mp4
+*.mov
+*.wav
+*.mp3

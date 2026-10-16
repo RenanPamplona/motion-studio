@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --bg: #000; --fg: #f2f2f2; --muted: #9a9a9a; --accent: #03FD99; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; overflow: hidden; }
+  video { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; background: #000; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); cursor: pointer; }
+  #start button { font: 600 clamp(20px, 3vw, 40px) system-ui; padding: .7em 1.6em; border-radius: 999px; border: 0; background: var(--accent); color: #111; cursor: pointer; }
+  #bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(20,20,20,.75); transition: opacity .4s; }
+  #bar button { font: 600 16px system-ui; padding: 10px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  #bar button[aria-pressed="true"] { background: #fff; color: #111; }
+  body.idle #bar { opacity: 0; }
+  body.idle { cursor: none; }
+</style>
+</head>
+<body>
+<video id="v" src="final_16x9.mp4" playsinline loop preload="auto"></video>
+<div id="start"><button>▶ Assistir</button></div>
+<div id="bar">
+  <button data-src="final_16x9.mp4" aria-pressed="true">16:9</button>
+  <button data-src="final_9x16.mp4" aria-pressed="false">9:16</button>
+  <button id="fs">Tela cheia</button>
+</div>
+<script>
+  const v = document.getElementById('v'), start = document.getElementById('start');
+  start.onclick = () => { start.remove(); v.play(); document.documentElement.requestFullscreen?.().catch(() => {}); };
+  document.querySelectorAll('#bar [data-src]').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('#bar [data-src]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    v.src = b.dataset.src; v.play();
+  });
+  document.getElementById('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  let t; const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  ['mousemove', 'keydown', 'touchstart'].forEach((e) => addEventListener(e, wake)); wake();
+  addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { start.isConnected ? start.click() : (v.paused ? v.play() : v.pause()); } });
+</script>
+</body>
+</html>
