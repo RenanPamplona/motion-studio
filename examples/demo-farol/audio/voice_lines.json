@@ -1,0 +1,47 @@
+[
+ {
+  "text": "Quanto a sua empresa faturou ontem?",
+  "start": 0.15,
+  "end": 1.85
+ },
+ {
+  "text": "Com o Farol, todos os números do negócio cabem em um painel só.",
+  "start": 3.0,
+  "end": 6.4
+ },
+ {
+  "text": "Receita dos últimos 12 meses?",
+  "start": 7.55,
+  "end": 9.38
+ },
+ {
+  "text": "Um clique.",
+  "start": 9.45,
+  "end": 10.32
+ },
+ {
+  "text": "Pergunte do seu jeito.",
+  "start": 12.4,
+  "end": 13.7
+ },
+ {
+  "text": "Por que o churn subiu em março?",
+  "start": 13.75,
+  "end": 15.5
+ },
+ {
+  "text": "A resposta aparece no próprio gráfico.",
+  "start": 16.1,
+  "end": 18.28
+ },
+ {
+  "text": "E quando a meta bate, o aviso chega na hora.",
+  "start": 19.15,
+  "end": 21.84
+ },
+ {
+  "text": "Farol, seus números acesos.",
+  "start": 22.9,
+  "end": 25.58
+ }
+]

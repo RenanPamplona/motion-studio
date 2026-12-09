@@ -1,0 +1,8 @@
+# narração v1 — "Um número só". 126 BPM (compasso 1,905 s), ~26,7 s. Rascunho Kokoro pra marcar tempo; o take final vem da ElevenLabs.
+@0.15 Quanto a sua empresa faturou ontem?
+@3.0 Com o Farol, todos os números do negócio cabem num painel só.
+@7.75 Receita dos últimos doze meses? Um clique.
+@12.5 Pergunte do seu jeito: por que o churn subiu em março?
+@16.2 A resposta aparece no próprio gráfico.
+@19.15 E quando a meta bate, o aviso chega na hora.
+@23.0 Farol. Seus números, acesos.

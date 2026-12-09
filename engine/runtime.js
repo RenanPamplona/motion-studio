@@ -68,11 +68,12 @@ export function film(def) {
     def.over?.(g, t, ctx); // grão, vinheta, legenda fixa...
   }
 
-  window.seek = async (t) => { await ready; draw(Math.min(t, dur - 1e-6)); return true; };
+  window.seek = async (t) => { await ready; await def.prefetch?.([t], ctx); draw(Math.min(t, dur - 1e-6)); return true; };
   // motion blur: desenha vários subquadros e deixa no canvas a média deles (um print só por quadro)
   let acc = null;
   window.seekBlur = async (ts) => {
     await ready;
+    await def.prefetch?.(ts, ctx);   // filme com quadros sob demanda (ex.: clipes em JPG) carrega o que este quadro usa
     if (ts.length === 1) { draw(Math.min(ts[0], dur - 1e-6)); return true; }
     if (!acc) { acc = document.createElement('canvas'); acc.width = W; acc.height = H; }
     const a = acc.getContext('2d');
@@ -166,6 +167,7 @@ function preview(ctx, draw, ready, wrap) {
           if (nt >= dur) { nt = 0; setT(0); if (audio && !muted) audio.play().catch(() => {}); }
           t = nt;
         }
+        def.prefetch?.([t, t + 0.25], ctx);   // no player não espera: desenha o que já chegou
         draw(t);
         $('head').style.left = (t / dur) * 100 + '%';
         const f = Math.floor(t * fps);

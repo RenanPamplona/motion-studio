@@ -40,6 +40,8 @@ Vieram de quem pediu os filmes, assistindo os rascunhos. Retorno novo de quem pe
 - Passo com formulário, menu ou confirmação fica **≥ 4 s** na tela, e cada estado de um morph fica legível por **≥ 2 s**.
   Passos de ~2,6 s "passaram muito muito rápido". Uma mediana de movimento de 3,8 (a referência é 3,0) já pareceu
   corrida. Se não couber, aumente o filme (um foi de 48 pra 62 s e ficou melhor).
+- Reel de Instagram: 34 s a 112 BPM com ~4 s parado depois de cada resposta foi "meio lento demais". Bom ficou
+  126 BPM e 1,5–2,5 s de respiro depois da resposta. O que deixa lento é o tempo parado, não a velocidade da animação.
 - Fluidez não é câmera derivando sobre a mesma informação. Precisa de **contraste de escala** a cada 3–5 s
   (tipo gigante → ícone grande → UI → campo de cor). Meça o tempo sem informação nova, não só o % parado.
 
@@ -91,6 +93,18 @@ Vieram de quem pediu os filmes, assistindo os rascunhos. Retorno novo de quem pe
 **Dados sensíveis**
 - Número de cartão, CVV e validade nunca aparecem, nem fictícios. Checkout em vídeo: campos e cartão só com pontinhos.
 - Celular com página web: desenhe a barra de status e a de endereço; conteúdo atrás da ilha da câmera pareceu bug.
+- Celular e aviso têm que ser fiéis ao iPhone/iOS: proporção 15 Pro (0,48), borda fina com aro e botões laterais,
+  Dynamic Island, lanterna/câmera/barra na tela de bloqueio, aviso do iOS 17 (material claro, ícone, título em negrito +
+  "agora", sem nome do app em caixa alta) chegando por baixo. Medir em pontos (tela/393); o aviso pode ser 1,2× o real,
+  e no 16:9 a câmera chega nele pra ler. Pronto em examples/demo-farol (phoneScreen/notification).
+
+**Colagem de filmagem** (clipes de vídeo recortados, corte na batida)
+- Palavra solta em tipo gigante com filmagem dentro "não deu pra entender": só funciona quando a palavra é o próprio
+  produto. O fecho tipográfico repete a frase inteira, com o grifo do começo.
+- Faixa lenta (hip-hop a 96 BPM) ficou "muito chill" pra corte na batida. Funcionou melhor a trilha sintetizada a 115 BPM
+  (bateria quebrada + 808 + riff, parada antes da palavra-chave, corte seco no fecho).
+- Clipes como sequência de JPG: carregue sob demanda com `prefetch(ts, ctx)` no `film()` (o runtime chama antes de cada
+  quadro no render e adianta 0,25 s no player), em vez de carregar tudo na abertura.
 
 **Fim**
 - Todo filme fecha com CTA (o mesmo em todos os vídeos da marca), até vídeo pensado pra cliente atual.

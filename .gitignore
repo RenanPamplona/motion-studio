@@ -13,3 +13,6 @@ auth.json
 *.mov
 *.wav
 *.mp3
+
+# exceção: o vídeo do README (com som)
+!docs/media/*.mp4
