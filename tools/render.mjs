@@ -39,9 +39,12 @@ const fmtTime = (s) => (s < 60 ? `${s.toFixed(0)}s` : `${Math.floor(s / 60)}m${S
 // ---------------------------------------------------------------- main
 const srv = await serve(ROOT);
 const BASE = `http://127.0.0.1:${srv.address().port}/${relative(ROOT, FILM).split('\\').join('/')}/index.html`;
-const browser = await chromium.launch({ args: ['--disable-gpu-vsync', '--force-color-profile=srgb', '--font-render-hinting=none'] });
+// outro Chromium: MOTION_CHROME ou o arquivo .motion-chrome na raiz (ex.: o do pacote @sparticuz/chromium,
+// onde o download do Playwright é bloqueado, como no claude.ai). Arquivo porque lá cada comando é um shell novo.
+const CHROME = process.env.MOTION_CHROME || (existsSync(join(ROOT, '.motion-chrome')) ? readFileSync(join(ROOT, '.motion-chrome'), 'utf8').trim() : '');
+const LAUNCH = { args: ['--disable-gpu-vsync', '--force-color-profile=srgb', '--font-render-hinting=none', ...(CHROME ? ['--no-sandbox'] : [])], ...(CHROME && { executablePath: CHROME }) };
+const browser = await chromium.launch(LAUNCH);
 
-const LAUNCH = { args: ['--disable-gpu-vsync', '--force-color-profile=srgb', '--font-render-hinting=none'] };
 async function openPage(fmt, W, H, scale = 1, own = false) {
   // own = navegador próprio: cada worker com seu processo de GPU (senão eles disputam um só)
   const b = own ? await chromium.launch(LAUNCH) : browser;

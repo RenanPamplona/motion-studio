@@ -54,6 +54,21 @@ git clone https://github.com/RenanPamplona/motion-studio.git && cd motion-studio
 O `setup.sh` instala a skill a partir de `skill/motion/SKILL.md`, apontando pra esta pasta. Mudou a skill?
 Rode `./setup.sh` de novo.
 
+## Usar pelo claude.ai (no navegador, sem instalar nada)
+
+O estúdio também roda dentro do claude.ai, no computador do próprio Claude. É o caminho pra quem não usa terminal.
+
+1. Baixe o [`motion-studio-plugin.zip`](https://github.com/RenanPamplona/motion-studio/releases/latest/download/motion-studio-plugin.zip) (não descompacte).
+2. No claude.ai, abra **Plugins** no menu da esquerda → **Adicionar** → **Fazer upload de plugin**.
+3. Escolha o arquivo e clique em **Fazer upload**. Aparece a página do *Motion studio* com o selo **Adicionado**.
+4. Numa conversa nova, escreva: `Use a skill motion e rode o teste do ambiente.` Em alguns minutos volta um vídeo de 12 segundos.
+5. Pronto: é só pedir o vídeo, de preferência com os prints das telas e o logo anexados.
+
+Precisa de um plano pago do claude.ai; não tem configuração pra ligar. Quem administra a conta da empresa pode clicar em
+**Publicar para organização** na página do plugin, e o time inteiro recebe instalado. No navegador os vídeos ficam em até
+~30 s por vez e a narração não é gerada lá (a voz da ElevenLabs entra como áudio anexado). O zip sai de
+`claude-ai/montar-plugin.sh`.
+
 ## Como usar
 
 Abra o Claude Code (de preferência com esforço xhigh) em qualquer pasta e peça:
