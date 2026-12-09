@@ -2,12 +2,10 @@
 
 **Vídeo de produto feito em código, dirigido por você e escrito pelo [Claude Code](https://claude.com/claude-code).**
 
-https://github.com/user-attachments/assets/29b7759a-eab1-41b9-ad7c-b610df595755
-
 https://github.com/user-attachments/assets/70c5887a-883a-40f3-97dd-88bd6ed8ecbe
 
 <p align="center">
-  <sub>O mesmo filme em 16:9 e 9:16, gerado por este estúdio (ligue o som). O "Farol" é um SaaS inventado pra demonstração;
+  <sub>Filme-demo gerado por este estúdio (ligue o som); o mesmo filme também sai em 9:16 e 1:1. O "Farol" é um SaaS inventado pra demonstração;
   o código do filme está em <a href="examples/demo-farol"><code>examples/demo-farol</code></a>.</sub>
 </p>
 
