@@ -2,14 +2,13 @@
 
 **Vídeo de produto feito em código, dirigido por você e escrito pelo [Claude Code](https://claude.com/claude-code).**
 
+https://github.com/user-attachments/assets/29b7759a-eab1-41b9-ad7c-b610df595755
+
+https://github.com/user-attachments/assets/70c5887a-883a-40f3-97dd-88bd6ed8ecbe
+
 <p align="center">
-  <img src="docs/media/demo-16x9.gif" alt="Filme-demo em 16:9: um número vira um painel de métricas, o painel vira um celular com um aviso e termina na marca" width="640">
-  &nbsp;
-  <img src="docs/media/demo-9x16.gif" alt="O mesmo filme em 9:16" width="152">
-</p>
-<p align="center">
-  <sub>O mesmo filme em 16:9 e 9:16, gerado por este estúdio. Assista com som: <a href="docs/media/demo-16x9.mp4">16:9</a> · <a href="docs/media/demo-9x16.mp4">9:16</a>.
-  O "Farol" é um SaaS inventado pra demonstração; o código do filme está em <a href="examples/demo-farol"><code>examples/demo-farol</code></a>.</sub>
+  <sub>O mesmo filme em 16:9 e 9:16, gerado por este estúdio (ligue o som). O "Farol" é um SaaS inventado pra demonstração;
+  o código do filme está em <a href="examples/demo-farol"><code>examples/demo-farol</code></a>.</sub>
 </p>
 
 O modelo não gera vídeo. Ele escreve um programa que desenha o quadro exato de qualquer instante (`seek(t)`), um
