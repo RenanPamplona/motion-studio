@@ -58,7 +58,7 @@ Rode `./setup.sh` de novo.
 
 O estúdio também roda dentro do claude.ai, no computador do próprio Claude. É o caminho pra quem não usa terminal.
 
-1. Baixe o [`motion-studio-plugin.zip`](https://github.com/RenanPamplona/motion-studio/releases/latest/download/motion-studio-plugin.zip) (não descompacte).
+1. Baixe o [`motion-studio-plugin.zip`](https://github.com/RenanPamplona/motion-studio/raw/main/claude-ai/motion-studio-plugin.zip) (não descompacte).
 2. No claude.ai, abra **Plugins** no menu da esquerda → **Adicionar** → **Fazer upload de plugin**.
 3. Escolha o arquivo e clique em **Fazer upload**. Aparece a página do *Motion studio* com o selo **Adicionado**.
 4. Numa conversa nova, escreva: `Use a skill motion e rode o teste do ambiente.` Em alguns minutos volta um vídeo de 12 segundos.

@@ -17,6 +17,6 @@ auth.json
 # exceção: o vídeo do README (com som)
 !docs/media/*.mp4
 
-# claude.ai: o zip vai no release, e o caminho do Chromium do plano B é por máquina
-claude-ai/*.zip
+# claude.ai: só o plugin entra (link do README); o motion.zip antigo e o caminho do Chromium do plano B é por máquina
+claude-ai/motion.zip
 .motion-chrome
